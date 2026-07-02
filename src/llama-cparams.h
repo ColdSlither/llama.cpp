@@ -79,6 +79,11 @@ struct llama_cparams {
     int   fastkv_tsp_layer;
     float fastkv_kv_retention;
 
+    // xkv: cross-layer SVD factorization for 8x KV-cache compression
+    bool  xkv_enabled;
+    int   xkv_rank;
+    std::string xkv_profile_path;
+
     std::vector<bool> embeddings_layer_inp; // [n_layer()] extract input embeddings for layer
     bool embeddings_layer_inp_dev; // write enabled layer inputs to a device buffer instead of host
     bool embeddings_nextn_dev;     // write the unmasked h_nextn rows to a device buffer instead of host, see llama_set_embeddings_nextn_dev()

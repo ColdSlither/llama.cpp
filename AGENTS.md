@@ -1,4 +1,28 @@
-# Instructions for llama.cpp
+# ColdSlither/llama.cpp — Private Fork
+
+> This is a **private fork** of [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) owned by **ColdSlither**.
+>
+> Working branch: `feature/kv-compression`
+>
+> Upstream: `https://github.com/ggerganov/llama.cpp`
+> Remote:  `coldslither` → `https://github.com/ColdSlither/llama.cpp.git`
+
+> [!IMPORTANT]
+>
+> AI-generated code is allowed. What is **not** allowed is submitting code you do not understand. You are 100% responsible for every line, however it was produced.
+
+---
+
+This repo is an AI-assisted research fork. All work — commits, pushes, feature development, testing — is done with my approval via an AI coding agent. Treat it as an extension of my engineering workstation, subject to the same quality standards I enforce for myself.
+
+## Workflow
+
+- **Commit and push freely** to `feature/*` branches on the `coldslither` remote. Use `Assisted-by:` in commit messages.
+- **PRs to upstream** — those follow upstream's rules. Those rules are reproduced below and live at `https://github.com/ggml-org/llama.cpp`.
+- **Feature branches** are experimental. Push early, push often. No permission needed per-push.
+- **Commits** should be concise and accurate. Use conventional commit style (`llama : <short description>`). No unicode, no verbose AI-isms.
+
+---
 
 AI-generated code is allowed. The user is 100% responsible for every line, however it was produced. Codebase guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
 

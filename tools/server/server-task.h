@@ -32,6 +32,7 @@ enum server_task_type {
     SERVER_TASK_TYPE_GET_LORA,
     SERVER_TASK_TYPE_SET_LORA,
     SERVER_TASK_TYPE_TTS,
+    SERVER_TASK_TYPE_RELOAD_NGL, // elastic residency: reload model with a new n_gpu_layers (processed on the main loop thread)
 };
 
 // TODO: change this to more generic "response_format" to replace the "format_response_*" in server-common
@@ -120,6 +121,9 @@ struct task_params {
     std::vector<float>    control_audio; // PCM F32 samples for SERVER_CONTROL_ACTION_AUDIO_APPEND
     std::string           control_text;  // raw text, special tokens are parsed
     server_control_response control_response;
+
+    // elastic residency (SERVER_TASK_TYPE_RELOAD_NGL)
+    int32_t            reload_ngl = -1;
 
     // reported in generation_settings, parsing itself is owned by the chat session
     common_chat_format      chat_format      = COMMON_CHAT_FORMAT_CONTENT_ONLY;

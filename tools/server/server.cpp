@@ -202,6 +202,11 @@ static void server_register_routes(server_http_context & ctx_http, server_routes
     ctx_http.post("/props",                    ex_wrapper(routes.post_props));
     ctx_http.get ("/models",                   ex_wrapper(routes.get_models));
     ctx_http.get ("/v1/models",                ex_wrapper(routes.get_models));
+    // direct-mode elastic residency knob: reload the single model with a new n_gpu_layers.
+    // Queue-routed (SERVER_TASK_TYPE_RELOAD_NGL) so the reload is serialized with
+    // in-flight tasks — never reloads on the HTTP thread. Bypasses router
+    // child-spawn (broken on this branch) by reloading in-process.
+    ctx_http.post("/models/ngl",               ex_wrapper(routes.post_ngl));
     ctx_http.post("/completion",               ex_wrapper(routes.post_completions)); // legacy
     ctx_http.post("/completions",              ex_wrapper(routes.post_completions));
     ctx_http.post("/v1/completions",           ex_wrapper(routes.post_completions_oai));
@@ -636,6 +641,7 @@ static int server_run_router(common_params & params, int argc, char ** argv, con
         ctx.del ("/models",               ex_wrapper(models_routes->del_router_models));
 
         server_register_routes(ctx, routes);
+        ctx.post("/models/ngl",           ex_wrapper(models_routes->post_router_models_ngl));
         server_register_stream_routes(ctx,
             models_routes->router_stream_get,
             models_routes->router_streams_lookup,

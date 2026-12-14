@@ -3426,7 +3426,6 @@ void llama_kv_cache::set_input_attn_mask(const llm_attn_mask & attn_mask, const 
         //const int64_t t_end = ggml_time_us();
 
         //LLAMA_LOG_ERROR("%s: kq mask time: %0.3f ms\n", __func__, (t_end - t_start)/1000.0);
-    }
 
     // If RazorAttention is active, apply per-head mask adjustments.
     //
@@ -3530,6 +3529,7 @@ void llama_kv_cache::set_input_attn_mask(const llm_attn_mask & attn_mask, const 
                 }
             }
         }
+    }
     }
 
     //const int64_t t_end = ggml_time_us();

@@ -3155,14 +3155,15 @@ private:
 
                         std::vector<ggml_backend_dev_t> devs;
                         uint32_t hp_ngl = 0;
+                        uint32_t hp_ngl_skip = 0;
                         uint32_t hp_nct = 0;
                         uint32_t hp_nex = 0;
 
                         bool fits = true;
                         try {
                             auto dmd = common_get_device_memory_data(
-                                params_base.model.path.c_str(), &mparams_probe, &cparams_probe,
-                                devs, hp_ngl, hp_nct, hp_nex, GGML_LOG_LEVEL_ERROR);
+                                params_base.model.get_paths(), &mparams_probe, &cparams_probe,
+                                devs, hp_ngl, hp_ngl_skip, hp_nct, hp_nex, GGML_LOG_LEVEL_ERROR);
 
                             for (const auto & d : dmd) {
                                 const size_t need = d.model + d.context + d.compute + margin;
